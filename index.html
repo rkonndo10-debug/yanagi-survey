@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>やなぎアンケート｜匿名アンケート</title>
+  <meta name="description" content="やなぎの性格・人物像・あだ名・口癖・エピソードを集める完全匿名アンケートです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <path d="M21 5C13 5 7 11 7 21C16 21 21 15 21 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M7 21C11 16 15 12 20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">やなぎアンケート</span>
+        </div>
+        <button id="open-admin-btn" class="admin-trigger" type="button" title="管理者（作成者・アンティ）用閲覧画面">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7 9V6.5C7 4.84315 8.34315 3.5 10 3.5C11.6569 3.5 13 4.84315 13 6.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>管理者用</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="survey-view" class="main-container">
+      <section class="hero">
+        <p class="eyebrow">完全匿名・アカウント不要</p>
+        <h1>やなぎってどんな人？<br />匿名アンケート</h1>
+        <p class="hero-lead">
+          やなぎの性格や人物像、あだ名、口癖、印象的なエピソードなどを気軽に教えてください。
+          <strong>全部埋めなくても大丈夫</strong>です。思いついた項目だけでも大歓迎です！
+        </p>
+        <div id="mode-banner" class="mode-banner" hidden></div>
+      </section>
+
+      <section class="rules-card" aria-labelledby="rules-heading">
+        <div class="rules-header">
+          <span class="rules-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 8V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="16" r="1.1" fill="currentColor" />
+            </svg>
+          </span>
+          <h2 id="rules-heading">回答前のお願い・ルール</h2>
+        </div>
+        <ul class="rules-list">
+          <li class="rule-highlight">
+            <strong>直球な悪口は書かないでください。</strong>
+            本人が傷つくような誹謗中傷や、攻撃的な表現はNGです。ちょっとしたツッコミや愛のあるイジりはOKですが、やさしい表現でお願いします。
+          </li>
+          <li>
+            <strong>完全匿名です。</strong>
+            お名前・メールアドレスなどの個人情報は収集しません。誰が書いたかは分からない仕組みになっています。
+          </li>
+          <li>
+            <strong>閲覧できるのは管理者（作成者＆アンティ）のみです。</strong>
+            他の回答者からあなたの回答が見えることはありません。
+          </li>
+        </ul>
+      </section>
+
+      <form id="survey-form" class="survey-form" novalidate>
+        <!-- Q1: 性格 -->
+        <section class="question-card">
+          <label for="personality" class="question-title">
+            <span class="q-num">Q1</span>
+            <span>やなぎの性格は？</span>
+          </label>
+          <p class="question-hint">普段の雰囲気や、どんな性格だと思うか自由に書いてください</p>
+          <textarea
+            id="personality"
+            name="personality"
+            rows="4"
+            maxlength="800"
+            placeholder="例：普段はマイペースだけど、いざという時は頼りになる。人の話をよく聞いてくれる。"
+          ></textarea>
+        </section>
+
+        <!-- Q2: 人物像 -->
+        <section class="question-card">
+          <label for="persona" class="question-title">
+            <span class="q-num">Q2</span>
+            <span>やなぎの人物像・イメージ</span>
+          </label>
+          <p class="question-hint">第一印象と今の印象、動物やキャラに例えると何っぽい？など自由にどうぞ</p>
+          <textarea
+            id="persona"
+            name="persona"
+            rows="4"
+            maxlength="800"
+            placeholder="例：最初はクールそうに見えたけど、話してみると意外とよく笑う人。動物でいうと気ままな猫っぽい。"
+          ></textarea>
+        </section>
+
+        <!-- Q3: あだ名 -->
+        <section class="question-card">
+          <label for="nickname" class="question-title">
+            <span class="q-num">Q3</span>
+            <span>あだ名・呼び方</span>
+          </label>
+          <p class="question-hint">普段なんて呼んでいるか、昔あったあだ名、これからつけたいあだ名など</p>
+          <input
+            id="nickname"
+            name="nickname"
+            type="text"
+            maxlength="200"
+            placeholder="例：やなぎー、やなちゃん、やなぎさん"
+          />
+        </section>
+
+        <!-- Q4: 口癖 -->
+        <section class="question-card">
+          <label for="catchphrase" class="question-title">
+            <span class="q-num">Q4</span>
+            <span>口癖・よく言うセリフ</span>
+          </label>
+          <p class="question-hint">会話やチャットでよく聞くフレーズ、つい言いがちな一言があれば！</p>
+          <textarea
+            id="catchphrase"
+            name="catchphrase"
+            rows="3"
+            maxlength="500"
+            placeholder="例：「まあいっか」「たしかに〜」「それな」など"
+          ></textarea>
+        </section>
+
+        <!-- Q5: エピソード -->
+        <section class="question-card">
+          <label for="episode" class="question-title">
+            <span class="q-num">Q5</span>
+            <span>印象的なエピソード・思い出</span>
+          </label>
+          <p class="question-hint">笑った出来事、やなぎらしさが出た瞬間、助けてもらった話など</p>
+          <textarea
+            id="episode"
+            name="episode"
+            rows="5"
+            maxlength="1200"
+            placeholder="例：みんなで〇〇したとき、急に△△と言い出して全員爆笑した。"
+          ></textarea>
+        </section>
+
+        <!-- Q6: その他 -->
+        <section class="question-card">
+          <label for="other" class="question-title">
+            <span class="q-num">Q6</span>
+            <span>その他ひとこと（任意）</span>
+          </label>
+          <p class="question-hint">上の項目に入りきらなかったことや、やなぎへのメッセージなど</p>
+          <textarea
+            id="other"
+            name="other"
+            rows="3"
+            maxlength="600"
+            placeholder="自由にどうぞ！"
+          ></textarea>
+        </section>
+
+        <!-- 同意と送信 -->
+        <section class="submit-card">
+          <label class="consent-row" for="rule-consent">
+            <input id="rule-consent" type="checkbox" required />
+            <span>
+              ルールを確認しました（<strong>直球な悪口や誹謗中傷は書いていません</strong>）
+            </span>
+          </label>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="submit-actions">
+            <button id="submit-btn" type="submit" class="btn-primary">
+              匿名で回答を送信する
+            </button>
+          </div>
+          <p class="submit-note">送信後、あなたの名前や端末情報が記録されることはありません。</p>
+        </section>
+      </form>
+
+      <!-- 送信完了画面 -->
+      <section id="thank-you-view" class="thank-you-card" hidden>
+        <div class="thank-you-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
+            <path d="M10 16.5L14.2 20.5L22.5 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2>ご回答ありがとうございます！</h2>
+        <p>
+          アンケートは匿名で正常に送信されました。<br />
+          回答内容は管理者（作成者＆アンティ）が確認します。
+        </p>
+        <button id="answer-again-btn" type="button" class="btn-secondary">
+          別のエピソードを追加で回答する
+        </button>
+      </section>
+    </main>
+
+    <!-- 管理者（作成者・アンティ）用閲覧画面 -->
+    <main id="admin-view" class="main-container" hidden>
+      <div class="admin-topbar">
+        <div>
+          <p class="eyebrow">管理者専用ビュー（作成者・アンティ）</p>
+          <h1 class="admin-title">寄せられた回答一覧</h1>
+        </div>
+        <button id="back-to-survey-btn" type="button" class="btn-secondary">
+          アンケート画面に戻る
+        </button>
+      </div>
+
+      <!-- パスコード入力 -->
+      <section id="admin-lock" class="question-card admin-lock-card">
+        <h2>合言葉を入力してください</h2>
+        <p class="question-hint">回答内容は作成者とアンティのみ閲覧できます。</p>
+        <form id="admin-login-form" class="admin-login-form">
+          <input
+            id="admin-passcode-input"
+            type="password"
+            autocomplete="off"
+            placeholder="合言葉を入力"
+            required
+          />
+          <button type="submit" class="btn-primary">ロック解除</button>
+        </form>
+        <p id="admin-login-error" class="form-error" role="alert" hidden></p>
+      </section>
+
+      <!-- 回答一覧コンテンツ -->
+      <section id="admin-content" hidden>
+        <div class="admin-summary-bar">
+          <div class="stat-pill">
+            <span class="stat-label">総回答数</span>
+            <strong id="total-count" class="stat-value">0</strong>
+          </div>
+          <div class="admin-tools">
+            <button id="refresh-responses-btn" type="button" class="btn-secondary btn-sm">最新の回答を取得</button>
+            <button id="export-csv-btn" type="button" class="btn-secondary btn-sm">CSVダウンロード</button>
+            <button id="export-json-btn" type="button" class="btn-secondary btn-sm">JSONコピー</button>
+          </div>
+        </div>
+
+        <div id="responses-list" class="responses-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>やなぎアンケート — 完全匿名・思いやりのある回答にご協力ください。</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
