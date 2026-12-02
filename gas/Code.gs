@@ -2,22 +2,17 @@
  * やなぎアンケート用 Google Apps Script (GAS)
  *
  * 役割:
- * - POST: 匿名アンケート回答を受け取り、Googleスプレッドシートに1行追記する
+ * - POST: 匿名アンケート回答を受け取り、スプレッドシートの1枚目のシートに1行追記する
  * - GET:  合言葉（ADMIN_PASSCODE）が一致したときだけ、管理者（作成者＆アンティ）向けに全回答をJSONで返す
- *
- * Googleスプレッドシートを「プロジェクト永領2」フォルダ内に作成しておけば、
- * 作成者もアンティ（Antigravity）も直接スプレッドシートから全回答を確認できます！
  */
 
 // 公開前に好きな合言葉へ変更してください
 const ADMIN_PASSCODE = "yanagi-admin";
-const SHEET_NAME = "回答一覧";
 
-function getOrCreateSheet_() {
+function getTargetSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+  const sheet = ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
     sheet.appendRow([
       "回答日時",
       "性格",
@@ -27,7 +22,6 @@ function getOrCreateSheet_() {
       "印象的なエピソード",
       "その他ひとこと",
     ]);
-    sheet.setFrozenRows(1);
   }
   return sheet;
 }
@@ -42,7 +36,7 @@ function jsonResponse_(obj) {
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents || "{}");
-    const sheet = getOrCreateSheet_();
+    const sheet = getTargetSheet_();
 
     sheet.appendRow([
       data.submittedAt || new Date().toISOString(),
@@ -67,7 +61,7 @@ function doGet(e) {
     return jsonResponse_({ ok: false, error: "unauthorized" });
   }
 
-  const sheet = getOrCreateSheet_();
+  const sheet = getTargetSheet_();
   const values = sheet.getDataRange().getValues();
   if (values.length <= 1) {
     return jsonResponse_({ ok: true, responses: [] });
