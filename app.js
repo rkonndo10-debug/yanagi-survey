@@ -104,13 +104,37 @@
 
     try {
       if (isRemoteMode) {
-        const res = await fetch(config.GAS_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          throw new Error("サーバーエラーが発生しました");
+        const bodyStr = JSON.stringify(payload);
+        try {
+          const res = await fetch(config.GAS_ENDPOINT, {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: bodyStr,
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json().catch(() => ({ ok: true }));
+          if (data && data.ok === false) {
+            throw new Error(data.error || "サーバー側で保存に失敗しました");
+          }
+        } catch (corsErr) {
+          // Google Apps Script の 302 リダイレクトで一部ブラウザが CORS エラーを出す場合のフォールバック
+          if (corsErr instanceof TypeError) {
+            await fetch(config.GAS_ENDPOINT, {
+              method: "POST",
+              mode: "no-cors",
+              credentials: "omit",
+              redirect: "follow",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: bodyStr,
+            });
+          } else {
+            throw corsErr;
+          }
         }
       } else {
         saveLocalResponse(payload);
@@ -166,7 +190,7 @@
     if (isRemoteMode) {
       try {
         const url = `${config.GAS_ENDPOINT}?passcode=${encodeURIComponent(inputPass)}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { credentials: "omit", redirect: "follow" });
         const data = await res.json();
         if (!data.ok) {
           showError(adminLoginError, "合言葉が違います。");
@@ -197,7 +221,10 @@
     if (isRemoteMode) {
       const pass = adminPasscodeInput.value.trim();
       try {
-        const res = await fetch(`${config.GAS_ENDPOINT}?passcode=${encodeURIComponent(pass)}`);
+        const res = await fetch(`${config.GAS_ENDPOINT}?passcode=${encodeURIComponent(pass)}`, {
+          credentials: "omit",
+          redirect: "follow",
+        });
         const data = await res.json();
         if (data.ok) {
           cachedResponses = data.responses || [];
